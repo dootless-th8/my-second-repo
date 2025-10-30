@@ -1,3 +1,5 @@
+import random
+
 class Character:
     def __init__(self, name, hp, attack_power):
         self.name = name
@@ -5,8 +7,9 @@ class Character:
         self.attack_power = attack_power
 
     def attack(self, other):
-        other.hp -= self.attack_power
-        print(f"{self.name} attacks {other.name} for {self.attack_power} damage!")
+        deal_damage = int(self.attack_power * random.randint(30, 90)/100)
+        other.hp -= deal_damage
+        print(f"{self.name} attacks {other.name} for {deal_damage} damage!")
 
     def is_alive(self):
         return self.hp > 0
